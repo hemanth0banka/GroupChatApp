@@ -1,5 +1,7 @@
 # GroupChatApp
 
+![CI](https://github.com/hemanth0banka/GroupChatApp/actions/workflows/ci.yml/badge.svg)
+
 A Node.js group-chat application with authenticated routes and Socket.IO-based real-time communication.
 
 ## Overview
