@@ -9,7 +9,7 @@ app.get('/protected', validate, (req, res) => res.json({ user: req.user }));
 app.use((err, req, res, next) => res.status(err.statusCode || 500).json({ message: err.message }));
 
 describe('tokenvalidator middleware', () => {
-  beforeEach(() => { jest.clearAllMocks(); process.env.securitykey = 'test-secret'; });
+  beforeEach(() => { jest.clearAllMocks(); process.env.securitykey = 'test-secret'; jwt.verify.mockImplementation((token) => { if (!token) throw new Error('jwt must be provided'); return { id: 'user-1' }; }); });
   test('rejects a missing bearer token', async () => {
     const response = await request(app).get('/protected');
     expect(response.status).toBe(401);
